@@ -1,1 +1,5 @@
 /target
+
+inputs/
+# contains cookies for fetching input
+.session/ 
