@@ -33,7 +33,7 @@ fi
 # Create day binary if it doesn't exist yet
 if [ ! -f "$BIN_PATH" ]; then
   cat << 'EOF' > "$BIN_PATH"
-aoc_2026::aoc_main!();
+advent_of_code_2026::aoc_main!();
 
 fn part1(input: &str) -> usize {
     let _ = input;
