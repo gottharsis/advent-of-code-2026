@@ -10,12 +10,6 @@
 #include "input.hpp"
 
 namespace aoc {
-constexpr std::string_view trim(std::string_view sv) noexcept {
-    constexpr std::string_view ws = " \t\n\r\f\v";
-    const auto first = sv.find_first_not_of(ws);
-    if (first == std::string_view::npos) return {};
-    return sv.substr(first, sv.find_last_not_of(ws) - first + 1);
-}
 template <class P1, class P2>
 int run(int argc, char **argv, const char *path, P1 part1, P2 part2) {
     doctest::Context context(argc, argv);

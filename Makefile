@@ -1,4 +1,3 @@
-CXX := g++-14
 BUILD := build
 DAY ?= 01
 
