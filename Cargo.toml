@@ -5,6 +5,10 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1.0.105"
+derive_more = {version = "2.1.*", features=["add", "add_assign", "debug", "display", "eq", "from", "index", "into", "mul", "mul_assign", "not", "sum", "try_from", "try_into"]}
+indoc = "2.0.8"
 itertools = "0.15.0"
+num-traits = "0.2.19"
+rstest = "0.29.1"
 
 [alias]

@@ -64,3 +64,26 @@ pub fn check<T: PartialEq + Debug>(f: impl Fn(&str) -> T, cases: &[(&str, T)]) {
         );
     }
 }
+
+pub fn format_input(input: &str) -> String {
+    if !input.contains('\n') {
+        input.to_owned()
+    } else {
+        let indented: String = input
+            .split_inclusive('\n')
+            .map(|line| format!("\t{line}"))
+            .collect();
+        format!("\n{indented}")
+    }
+}
+
+#[macro_export]
+macro_rules! test_cases {
+    ($test:ident, $func:ident, [$(($input:expr, $expected:expr)),+ $(,)?]) => {
+        #[rstest::rstest]
+        $(#[case($input, $expected)])+
+        fn $test<E: std::fmt::Display>(#[case] input: &str, #[case] expected: E) {
+            assert_eq!($func(input).to_string(), expected.to_string(), "for input: {}", $crate::format_input(input));
+        }
+    };
+}

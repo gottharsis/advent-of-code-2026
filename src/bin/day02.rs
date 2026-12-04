@@ -70,38 +70,34 @@ fn part2(input: &str) -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use advent_of_code_2026::check;
+    use advent_of_code_2026::test_cases;
 
     use super::*;
-    #[test]
+    #[rstest::rstest]
     fn test_dist() {
         assert_eq!(rainbow_distance(4, 2), 4);
     }
 
-    #[test]
-    fn test_part1() {
-        check(
-            part1,
-            &[
-                ("obbvb", 16),
-                ("roygbv", 11),
-                ("vbgyor", 30),
-                ("vvvvvv", 35),
-            ],
-        );
-    }
+    test_cases!(
+        test_part1,
+        part1,
+        [
+            ("obbvb", 16),
+            ("roygbv", 11),
+            ("vbgyor", 30),
+            ("vvvvvv", 35),
+        ]
+    );
 
-    #[test]
-    fn test_part2() {
-        check(
-            part2,
-            &[
-                ("rrbbyy", 32),
-                ("rybryb", 32),
-                ("vrvbvg", 33),
-                ("groovyyoyo", 55),
-                ("roygbvroygbvroygbv", 103),
-            ],
-        );
-    }
+    test_cases!(
+        test_part2,
+        part2,
+        [
+            ("rrbbyy", 32),
+            ("rybryb", 32),
+            ("vrvbvg", 33),
+            ("groovyyoyo", 55),
+            ("roygbvroygbvroygbv", 103),
+        ]
+    );
 }
