@@ -10,25 +10,23 @@
 #include "input.hpp"
 
 namespace aoc {
+constexpr std::string_view trim(std::string_view sv) noexcept {
+    constexpr std::string_view ws = " \t\n\r\f\v";
+    const auto first = sv.find_first_not_of(ws);
+    if (first == std::string_view::npos) return {};
+    return sv.substr(first, sv.find_last_not_of(ws) - first + 1);
+}
 template <class P1, class P2>
 int run(int argc, char **argv, const char *path, P1 part1, P2 part2) {
     doctest::Context context(argc, argv);
     const int failed = context.run();
     if (failed || context.shouldExit()) return failed;
 
-    const auto input = read_file(path);
-    std::println("part 1: {}", part1(input));
-    std::println("part 2: {}", part2(input));
+    const auto input_s = std::string(read_file(path));
+    const auto input_trimmed = trim(input_s);
+    std::println("part 1: {}", part1(input_trimmed));
+    std::println("part 2: {}", part2(input_trimmed));
     return 0;
-}
-
-#include <string_view>
-
-constexpr std::string_view trim(std::string_view sv) noexcept {
-    constexpr std::string_view ws = " \t\n\r\f\v";
-    const auto first = sv.find_first_not_of(ws);
-    if (first == std::string_view::npos) return {};
-    return sv.substr(first, sv.find_last_not_of(ws) - first + 1);
 }
 
 constexpr std::optional<int> to_int(std::string_view sv) {
