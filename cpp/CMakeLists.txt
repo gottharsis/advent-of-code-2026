@@ -12,12 +12,15 @@ FetchContent_Declare(doctest
   GIT_TAG v2.4.12
   GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(doctest)
+
+find_package(Boost 1.74 REQUIRED CONFIG)
+
 enable_testing()
 
 file(GLOB lib_sources CONFIGURE_DEPENDS src/lib/*.cpp)
 add_library(aoc STATIC ${lib_sources})
 target_include_directories(aoc PUBLIC src)
-target_link_libraries(aoc PUBLIC doctest::doctest)
+target_link_libraries(aoc PUBLIC doctest::doctest Boost::headers)
 
 file(GLOB days CONFIGURE_DEPENDS src/days/day*.cpp)
 foreach(src IN LISTS days)

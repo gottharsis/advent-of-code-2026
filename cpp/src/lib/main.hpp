@@ -1,4 +1,5 @@
 #pragma once
+#include <stdexcept>
 #define DOCTEST_CONFIG_IMPLEMENT
 #include <doctest/doctest.h>
 
@@ -60,7 +61,7 @@ int run(int argc, char** argv, const char* path, P1 part1, P2 part2) {
     return 0;
 }
 
-constexpr std::optional<int> to_int(std::string_view sv) {
+constexpr int to_int(std::string_view sv) {
     int value{};
     const auto* end = sv.data() + sv.size();
 
@@ -71,13 +72,13 @@ constexpr std::optional<int> to_int(std::string_view sv) {
     if (ec == std::errc{} && ptr == end) {
         return value;
     }
-    return std::nullopt;
+    throw std::runtime_error{"Failed to parse int"};
 }
 
 }  // namespace aoc
 
 // Use once, at the bottom of each day. Also registers the shared test cases from tests/dayNN.txt.
-#define AOC_MAIN(part1, part2)                                                                \
-    TEST_CASE("shared part 1") { aoc::run_shared_cases(TESTS_PATH, 1, part1); }               \
-    TEST_CASE("shared part 2") { aoc::run_shared_cases(TESTS_PATH, 2, part2); }               \
+#define AOC_MAIN(part1, part2)                                                  \
+    TEST_CASE("shared part 1") { aoc::run_shared_cases(TESTS_PATH, 1, part1); } \
+    TEST_CASE("shared part 2") { aoc::run_shared_cases(TESTS_PATH, 2, part2); } \
     int main(int argc, char** argv) { return aoc::run(argc, argv, INPUT_PATH, part1, part2); }
