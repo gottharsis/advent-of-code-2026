@@ -82,19 +82,4 @@ TEST_CASE("dist") {
     CHECK(dist(0, 0) == 6);
 }
 
-TEST_CASE("part 1") {
-    CHECK(part1("obbvb") == 16);
-    CHECK(part1("roygbv") == 11);
-    CHECK(part1("vbgyor") == 30);
-    CHECK(part1("vvvvvv") == 35);
-}
-
-TEST_CASE("part 2") {
-    CHECK(part2("rrbbyy") == 32);
-    CHECK(part2("rybryb") == 32);
-    CHECK(part2("vrvbvg") == 33);
-    CHECK(part2("groovyyoyo") == 55);
-    CHECK(part2("roygbvroygbvroygbv") == 103);
-}
-
 AOC_MAIN(part1, part2)

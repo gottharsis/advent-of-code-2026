@@ -11,6 +11,7 @@
 #include "common.hpp"  // IWYU pragma: export
 #include "input.hpp"
 #include "log_helper.hpp"
+#include "shared_tests.hpp"
 
 // Support for logging -- will pritn debug logs on failed test
 struct LogDump : doctest::IReporter {
@@ -75,6 +76,8 @@ constexpr std::optional<int> to_int(std::string_view sv) {
 
 }  // namespace aoc
 
-// Use once, at the bottom of each day.
-#define AOC_MAIN(part1, part2) \
+// Use once, at the bottom of each day. Also registers the shared test cases from tests/dayNN.txt.
+#define AOC_MAIN(part1, part2)                                                                \
+    TEST_CASE("shared part 1") { aoc::run_shared_cases(TESTS_PATH, 1, part1); }               \
+    TEST_CASE("shared part 2") { aoc::run_shared_cases(TESTS_PATH, 2, part2); }               \
     int main(int argc, char** argv) { return aoc::run(argc, argv, INPUT_PATH, part1, part2); }

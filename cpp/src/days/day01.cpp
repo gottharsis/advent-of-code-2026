@@ -35,31 +35,4 @@ i64 part2(std::string_view input) {
     return 0;
 }
 
-constexpr std::string_view example = R"(57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76
-)";
-
-TEST_CASE("part 1") { CHECK(part1(example) == 186276); }
-
-TEST_CASE("part 2") { CHECK(part2(example) == 193050); }
-
 AOC_MAIN(part1, part2)

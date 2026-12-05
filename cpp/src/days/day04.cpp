@@ -52,14 +52,12 @@ std::size_t part2(std::string_view input) {
     return cost(concat);
 }
 
-TEST_CASE("part 1") {
+TEST_CASE("cost") {
     CHECK(cost("rgbrgbrgb") == 3);
     CHECK(cost("?rv") == 2);
     CHECK(cost("o??v???y") == 5);
     CHECK(cost("??bg?v??") == 4);
     CHECK(cost("??b?????") == 1);
 }
-
-TEST_CASE("part 2") {}
 
 AOC_MAIN(part1, part2)

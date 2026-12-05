@@ -31,19 +31,6 @@ int part1(std::string_view input) {
     return count;
 }
 
-TEST_CASE("part1") {
-    CHECK(
-        part1(
-            R"(#####
-#####
-#####
-#####
-#####)"
-        )
-        == 30
-
-    );
-}
 int part2(std::string_view input) {
     const auto grid = aoc::Grid::parse_multiline_string(input);
     const auto is_corner = [&grid](const auto& p) -> bool {

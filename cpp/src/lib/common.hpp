@@ -20,6 +20,13 @@ constexpr std::string_view trim(std::string_view sv) noexcept {
     return sv.substr(first, sv.find_last_not_of(ws) - first + 1);
 }
 
+constexpr std::string_view trim_end(std::string_view sv) noexcept {
+    constexpr std::string_view ws = " \t\n\r\f\v";
+    const auto last = sv.find_last_not_of(ws);
+    if (last == std::string_view::npos) return {};
+    return sv.substr(0, last + 1);
+}
+
 constexpr auto trim_lines(std::string_view sv) {
     return trim(sv) | std::views::split('\n')
            | std::views::transform([](auto line) { return std::string_view{line}; })
