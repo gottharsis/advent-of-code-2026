@@ -46,8 +46,6 @@ TEST_CASE("part1") {
 }
 int part2(std::string_view input) {
     const auto grid = aoc::Grid::parse_multiline_string(input);
-    const auto [h, w] = grid.dims();
-
     const auto is_corner = [&grid](const auto& p) -> bool {
         return grid.is_valid_pos(p) && grid[p] == CORNER;
     };

@@ -61,14 +61,14 @@ pub mod grid {
         type Output = u8;
 
         fn index(&self, (row, col): (usize, usize)) -> &u8 {
-            assert!(row < self.height && col < self.width, "out of bounds");
+            debug_assert!(row < self.height && col < self.width, "out of bounds");
             &self.cells[row * self.width + col]
         }
     }
 
     impl IndexMut<(usize, usize)> for Grid {
         fn index_mut(&mut self, (row, col): (usize, usize)) -> &mut u8 {
-            assert!(row < self.height && col < self.width, "out of bounds");
+            debug_assert!(row < self.height && col < self.width, "out of bounds");
             &mut self.cells[row * self.width + col]
         }
     }
