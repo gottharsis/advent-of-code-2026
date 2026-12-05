@@ -39,7 +39,7 @@ fn parse_button(text: &str) -> ButtonFn {
 fn part1(input: &str) -> u64 {
     let buttons = input
         .split(" ")
-        .map(|a| a.trim_matches(['[', ']']))
+        .map(|a| &a[1..a.len() - 1])
         .map(parse_button)
         .collect::<Vec<_>>();
 
@@ -60,10 +60,9 @@ fn part2(input: &str) -> u64 {
     let mut seen: HashSet<u64> = HashSet::new();
 
     fn dfs(curr: u64, seen: &mut HashSet<u64>, buttons: &[ButtonFn]) {
-        if seen.contains(&curr) {
+        if !seen.insert(curr) {
             return;
         }
-        seen.insert(curr);
         for button in buttons.iter() {
             let next = button(curr);
             // failsafe: numbers can't get too large
