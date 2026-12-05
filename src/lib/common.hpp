@@ -7,7 +7,9 @@ using i64 = std::int64_t;
 // Retrieved 2026-12-03, License - CC BY-SA 4.0
 
 #include <optional>
+#include <ranges>
 #include <string_view>
+#include <vector>
 
 namespace aoc {
 
@@ -17,4 +19,11 @@ constexpr std::string_view trim(std::string_view sv) noexcept {
     if (first == std::string_view::npos) return {};
     return sv.substr(first, sv.find_last_not_of(ws) - first + 1);
 }
+
+constexpr auto trim_lines(std::string_view sv) {
+    return trim(sv) | std::views::split('\n')
+           | std::views::transform([](auto line) { return std::string_view{line}; })
+           | std::ranges::to<std::vector>();
+}
+
 }  // namespace aoc
