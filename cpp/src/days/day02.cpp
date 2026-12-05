@@ -21,7 +21,6 @@ inline int dist(int a, int b) {
 }
 
 i64 part1(std::string_view input) {
-    std::cout << input << std::endl;
     auto ints = aoc::trim(input) | std::views::transform([](auto c) { return idx(c); });
 
     i64 total_dist = 0;

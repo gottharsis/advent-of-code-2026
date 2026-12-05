@@ -48,14 +48,17 @@ CMAKE_ARGS += -DCMAKE_CXX_FLAGS="$(CXXDEFS)"
 
 .PHONY: configure build run run-all prod prod-all test new clean
 
-configure:
+configure: $(BUILD)/build.ninja
+
+# configure once per build dir; ninja re-runs cmake itself when CMakeLists.txt changes
+$(BUILD)/build.ninja:
 	@cmake -B $(BUILD) $(CMAKE_ARGS) --log-level=WARNING
 
 build: configure
-	cmake --build $(BUILD) -j
+	cmake --build $(BUILD) -j -- --quiet
 
 run: configure
-	cmake --build $(BUILD) --target day$(DAY)
+	cmake --build $(BUILD) --target day$(DAY) -- --quiet
 	./$(BUILD)/day$(DAY)
 
 run-all: build
