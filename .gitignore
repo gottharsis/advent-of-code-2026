@@ -2,7 +2,7 @@
 
 inputs/
 # contains cookies for fetching input
-.session/ 
+.session
 
 build-notest/
 build/

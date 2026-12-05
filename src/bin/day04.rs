@@ -46,19 +46,14 @@ fn part2(input: &str) -> usize {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     use advent_of_code_2026::test_cases;
 
-    use super::*;
-
-    test_cases!(
-        test_cost,
-        cost,
-        [
-            ("rgbrgbrgb", 3),
-            ("?rv", 2),
-            ("o??v???y", 5),
-            ("??bg?v??", 4),
-            ("??b?????", 1),
-        ]
+    test_cases!(test_cost, cost,
+        "rgbrgbrgb" => 3,
+        "?rv" => 2,
+        "o??v???y" => 5,
+        "??bg?v??" => 4,
+        "??b?????" => 1,
     );
 }

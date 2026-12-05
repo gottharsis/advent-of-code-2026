@@ -24,6 +24,12 @@ impl_answer!(
     u8, u16, u32, u64, u128, usize, i8, i16, i32, i64, i128, isize, String, &str
 );
 
+pub fn run<T: Answer>(part: u8, f: impl Fn(&str) -> T, input: &str) {
+    let start = std::time::Instant::now();
+    let ans = f(input);
+    println!("Part {part}: {} ({:?})", ans.show(), start.elapsed());
+}
+
 #[macro_export]
 macro_rules! aoc_main {
     () => {
@@ -34,35 +40,10 @@ macro_rules! aoc_main {
                 env!("CARGO_BIN_NAME"),
                 ".txt"
             ));
-
-            let start = std::time::Instant::now();
-            let p1 = part1(input);
-            println!(
-                "Part 1: {} ({:?})",
-                $crate::Answer::show(&p1),
-                start.elapsed()
-            );
-
-            let start = std::time::Instant::now();
-            let p2 = part2(input);
-            println!(
-                "Part 2: {} ({:?})",
-                $crate::Answer::show(&p2),
-                start.elapsed()
-            );
+            $crate::run(1, part1, input);
+            $crate::run(2, part2, input);
         }
     };
-}
-
-#[track_caller]
-pub fn check<T: PartialEq + Debug>(f: impl Fn(&str) -> T, cases: &[(&str, T)]) {
-    for (input, expected) in cases {
-        let actual = f(input);
-        assert_eq!(
-            actual, *expected,
-            "input: {input:?}, expected: {expected:?}, actual: {actual:?}"
-        );
-    }
 }
 
 pub fn format_input(input: &str) -> String {
@@ -77,11 +58,12 @@ pub fn format_input(input: &str) -> String {
     }
 }
 
+/// `test_cases!(name, func, "input" => expected, ...);` -- inputs are passed through `indoc!`.
 #[macro_export]
 macro_rules! test_cases {
-    ($test:ident, $func:ident, [$(($input:expr, $expected:expr)),+ $(,)?]) => {
+    ($test:ident, $func:ident, $($input:literal => $expected:expr),+ $(,)?) => {
         #[rstest::rstest]
-        $(#[case($input, $expected)])+
+        $(#[case(indoc::indoc!($input), $expected)])+
         fn $test<E: std::fmt::Display>(#[case] input: &str, #[case] expected: E) {
             assert_eq!($func(input).to_string(), expected.to_string(), "for input: {}", $crate::format_input(input));
         }
