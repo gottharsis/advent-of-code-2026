@@ -1,10 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ ! ${1:-} =~ ^[0-9]+$ ]]; then
-  echo "Usage: $(basename "$0") <day_number>" >&2
-  exit 1
-fi
+usage() {
+  cat <<EOF
+Usage: $(basename "$0") <day>
+
+Set up a new day: download inputs/dayNN.txt (using the cookie in .session)
+and create the Rust and C++ templates. Existing files are left alone.
+
+Options:
+  -h, --help  show this help
+EOF
+}
+
+[[ ${1:-} == -h || ${1:-} == --help ]] && { usage; exit 0; }
+[[ ${1:-} =~ ^[0-9]+$ ]] || { usage >&2; exit 1; }
 
 cd "$(dirname "$0")/.."
 
