@@ -87,3 +87,12 @@ macro_rules! test_cases {
         }
     };
 }
+
+#[macro_export]
+macro_rules! test_log {
+    ($($arg:tt)*) => {
+        if cfg!(test) {
+            println!($($arg)*);
+        }
+    };
+}
