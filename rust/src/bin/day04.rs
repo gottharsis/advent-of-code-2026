@@ -47,13 +47,15 @@ fn part2(input: &str) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use advent_of_code_2026::test_cases;
+    use rstest::rstest;
 
-    test_cases!(test_cost, cost,
-        "rgbrgbrgb" => 3,
-        "?rv" => 2,
-        "o??v???y" => 5,
-        "??bg?v??" => 4,
-        "??b?????" => 1,
-    );
+    #[rstest]
+    #[case("rgbrgbrgb", 3)]
+    #[case("?rv", 2)]
+    #[case("o??v???y", 5)]
+    #[case("??bg?v??", 4)]
+    #[case("??b?????", 1)]
+    fn test_cost(#[case] barcode: &str, #[case] expected: usize) {
+        assert_eq!(cost(barcode), expected);
+    }
 }

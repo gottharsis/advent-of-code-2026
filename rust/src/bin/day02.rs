@@ -18,7 +18,7 @@ fn rainbow_distance(a: usize, b: usize) -> usize {
 
 fn part1(input: &str) -> usize {
     std::iter::once('r')
-        .chain(input.trim().chars())
+        .chain(input.chars())
         .map(char_to_idx)
         .tuple_windows()
         .map(|(prev, curr)| rainbow_distance(prev, curr))
@@ -26,7 +26,7 @@ fn part1(input: &str) -> usize {
 }
 
 fn part2(input: &str) -> usize {
-    let counts = std::iter::once('r').chain(input.trim().chars()).counts();
+    let counts = std::iter::once('r').chain(input.chars()).counts();
     let mut current = 'r';
     let mut total_dist = 0;
     let mut visited = [false; 6];
@@ -58,25 +58,9 @@ fn part2(input: &str) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use advent_of_code_2026::test_cases;
 
     #[test]
     fn test_dist() {
         assert_eq!(rainbow_distance(4, 2), 4);
     }
-
-    test_cases!(test_part1, part1,
-        "obbvb" => 16,
-        "roygbv" => 11,
-        "vbgyor" => 30,
-        "vvvvvv" => 35,
-    );
-
-    test_cases!(test_part2, part2,
-        "rrbbyy" => 32,
-        "rybryb" => 32,
-        "vrvbvg" => 33,
-        "groovyyoyo" => 55,
-        "roygbvroygbvroygbv" => 103,
-    );
 }

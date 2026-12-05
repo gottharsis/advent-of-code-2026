@@ -1,5 +1,6 @@
 mod boilerplate;
 pub use boilerplate::*;
+pub mod shared_tests;
 
 pub mod counter {
     use std::collections::HashMap;

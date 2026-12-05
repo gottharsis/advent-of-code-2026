@@ -39,10 +39,13 @@ macro_rules! aoc_main {
                 "/../inputs/",
                 env!("CARGO_BIN_NAME"),
                 ".txt"
-            ));
+            ))
+            .trim();
             $crate::run(1, part1, input);
             $crate::run(2, part2, input);
         }
+
+        $crate::shared_test_cases!();
     };
 }
 
@@ -56,18 +59,6 @@ pub fn format_input(input: &str) -> String {
             .collect();
         format!("\n{indented}")
     }
-}
-
-/// `test_cases!(name, func, "input" => expected, ...);` -- inputs are passed through `indoc!`.
-#[macro_export]
-macro_rules! test_cases {
-    ($test:ident, $func:ident, $($input:literal => $expected:expr),+ $(,)?) => {
-        #[rstest::rstest]
-        $(#[case(indoc::indoc!($input), $expected)])+
-        fn $test<E: std::fmt::Display>(#[case] input: &str, #[case] expected: E) {
-            assert_eq!($func(input).to_string(), expected.to_string(), "for input: {}", $crate::format_input(input));
-        }
-    };
 }
 
 #[macro_export]
