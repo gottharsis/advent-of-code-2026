@@ -36,7 +36,7 @@ macro_rules! aoc_main {
         fn main() {
             let input = include_str!(concat!(
                 env!("CARGO_MANIFEST_DIR"),
-                "/inputs/",
+                "/../inputs/",
                 env!("CARGO_BIN_NAME"),
                 ".txt"
             ));

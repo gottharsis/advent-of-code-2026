@@ -1,0 +1,12 @@
+[package]
+name = "advent-of-code-2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+derive_more = { version = "2.1.*", features = ["add", "add_assign", "from", "mul", "not"] }
+itertools = "0.15.0"
+
+[dev-dependencies]
+indoc = "2.0.8"
+rstest = "0.29.1"
