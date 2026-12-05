@@ -1,32 +1,53 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DAY_NUM="${1:?usage: $(basename "$0") <day>}"
+if [[ ! ${1:-} =~ ^[0-9]+$ ]]; then
+  echo "Usage: $(basename "$0") <day_number>" >&2
+  exit 1
+fi
+
+cd "$(dirname "$0")/.."
+
+YEAR=2026
+DAY_NUM=$((10#$1)) # base 10, so 08 and 09 work
 DAY=$(printf "day%02d" "$DAY_NUM")
-BIN_PATH="src/bin/${DAY}.rs"
+RS_PATH="rust/src/bin/${DAY}.rs"
+CPP_PATH="cpp/src/days/${DAY}.cpp"
 INPUT_PATH="inputs/${DAY}.txt"
 
-mkdir -p inputs src/bin
+mkdir -p inputs rust/src/bin cpp/src/days
 
 # Download input only if it doesn't exist yet (or is empty)
 if [ ! -s "$INPUT_PATH" ]; then
   if [ -f .session ]; then
     SESSION=$(tr -d '[:space:]' < .session)
-    echo "Downloading input for Day $DAY_NUM..."
-
-    wget -q \
+    echo "Downloading input for day $DAY_NUM..."
+    if ! wget -q \
       --header="Cookie: session=$SESSION" \
-      "https://adventofcode.com/2026/day/$DAY_NUM/input" \
-      -O "$INPUT_PATH"
+      --user-agent="aoc start_day.sh (contact: you@example.com)" \
+      "https://adventofcode.com/$YEAR/day/$DAY_NUM/input" \
+      -O "$INPUT_PATH"; then
+      rm -f "$INPUT_PATH"
+      echo "Download failed (is the day unlocked and .session current?)" >&2
+      exit 1
+    fi
   else
     echo "No .session file found; creating empty $INPUT_PATH"
     touch "$INPUT_PATH"
   fi
 fi
 
-# Create day binary if it doesn't exist yet
-if [ ! -f "$BIN_PATH" ]; then
-  cat << 'EOF' > "$BIN_PATH"
+# create_if_missing <path>, template on stdin
+create_if_missing() {
+  if [ -f "$1" ]; then
+    echo "$1 already exists, skipping."
+  else
+    cat > "$1"
+    echo "Created $1"
+  fi
+}
+
+create_if_missing "$RS_PATH" << 'EOF'
 advent_of_code_2026::aoc_main!();
 
 fn part1(_input: &str) -> usize {
@@ -46,8 +67,22 @@ mod tests {
     test_cases!(test_part2, part2, "" => 0);
 }
 EOF
-  echo "Created $BIN_PATH"
-else
-  echo "$BIN_PATH already exists, skipping."
-fi
 
+create_if_missing "$CPP_PATH" << 'EOF'
+#include "lib/main.hpp"
+
+int part1(std::string_view) { return 0; }
+int part2(std::string_view) { return 0; }
+
+constexpr std::string_view example = R"()";
+
+TEST_CASE("part 1") {
+    CHECK(part1(example) == 0);
+}
+
+TEST_CASE("part 2") {
+    CHECK(part2(example) == 0);
+}
+
+AOC_MAIN(part1, part2)
+EOF

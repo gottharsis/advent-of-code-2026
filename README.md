@@ -1,5 +1,15 @@
 # advent-of-code-2026
 
-Solutions to Advent of code 2026.
+Solutions to Advent of Code 2026, in Rust (`rust/`) and C++ (`cpp/`).
 
-**NOTE** inputs are read via `include_str!`. So, `inputs/day{$DATE:02d}` must be present for it to compile.
+Both read their puzzle input from the shared `inputs/dayNN.txt`. The Rust side uses `include_str!`, so that file must exist for it to compile.
+
+```sh
+./scripts/start_day.sh 5     # download input, create rust + cpp templates
+./scripts/run.sh 5           # run both (or: ./scripts/run.sh 5 rust|cpp)
+
+cargo test                   # rust tests (works from the repo root)
+make -C cpp test             # cpp tests; see cpp/Makefile for RELEASE=1 / NOTEST=1 / run-all
+```
+
+Put your adventofcode.com session cookie in `.session` (gitignored) to download inputs automatically.
