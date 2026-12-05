@@ -58,7 +58,7 @@ auto get_buttons_from_input(std::string_view input) {
 int part1(std::string_view input) {
     const auto buttons = get_buttons_from_input(input);
     std::unordered_set<i64> seen;
-    for (const auto [b1, b2, b3] : std::views::cartesian_product(buttons, buttons, buttons)) {
+    for (const auto& [b1, b2, b3] : std::views::cartesian_product(buttons, buttons, buttons)) {
         i64 result = b3(b2(b1(0)));
         seen.insert(result);
     }
@@ -71,7 +71,7 @@ void dfs(i64 curr, intset& seen, const std::vector<ButtonFn>& buttons) {
         return;
     }
 
-    for (auto fn : buttons) {
+    for (auto& fn : buttons) {
         i64 next = fn(curr);
         if (next >= 10000) {
             continue;
