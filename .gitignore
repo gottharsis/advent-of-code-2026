@@ -45,3 +45,6 @@ inputs/
 
 build/
 .cache/
+
+build-notest/
+build-release-notest/

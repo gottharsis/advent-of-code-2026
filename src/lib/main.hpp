@@ -3,6 +3,7 @@
 #include <doctest/doctest.h>
 
 #include <charconv>
+#include <chrono>
 #include <iostream>
 #include <print>
 #include <string_view>
@@ -36,6 +37,15 @@ struct LogDump : doctest::IReporter {
 REGISTER_LISTENER("log_dump", 1, LogDump);
 
 namespace aoc {
+
+template <class F>
+void time_run(std::string_view label, F&& f, std::string_view input) {
+    const auto start = std::chrono::steady_clock::now();
+    const auto result = f(input);
+    const std::chrono::duration<double, std::milli> ms = std::chrono::steady_clock::now() - start;
+
+    std::println("{}: {}  ({:.3f} ms)", label, result, ms.count());
+}
 template <class P1, class P2>
 int run(int argc, char** argv, const char* path, P1 part1, P2 part2) {
     doctest::Context context(argc, argv);
@@ -44,8 +54,8 @@ int run(int argc, char** argv, const char* path, P1 part1, P2 part2) {
 
     const auto input_s = std::string(read_file(path));
     const auto input_trimmed = trim(input_s);
-    std::println("part 1: {}", part1(input_trimmed));
-    std::println("part 2: {}", part2(input_trimmed));
+    time_run("part1", part1, input_trimmed);
+    time_run("part2", part2, input_trimmed);
     return 0;
 }
 
