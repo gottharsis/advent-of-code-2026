@@ -17,7 +17,7 @@
 # 	ctest --test-dir $(BUILD) --output-on-failure
 #
 # new:
-# 	./scripts/new_day.sh $(DAY)
+# 	../scripts/start_day.sh $(DAY)
 #
 # clean:
 # 	rm -rf $(BUILD)
@@ -74,7 +74,7 @@ test: build
 	ctest --test-dir $(BUILD) --output-on-failure
 
 new:
-	./scripts/new_day.sh $(DAY)
+	../scripts/start_day.sh $(DAY)
 
 clean:
 	rm -rf build build-release build-notest build-release-notest

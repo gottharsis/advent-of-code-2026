@@ -25,6 +25,6 @@ foreach(src IN LISTS days)
   add_executable(${day} ${src})
   target_link_libraries(${day} PRIVATE aoc)
   target_compile_definitions(${day} PRIVATE
-    INPUT_PATH="${CMAKE_SOURCE_DIR}/inputs/${day}.txt")
+    INPUT_PATH="${CMAKE_SOURCE_DIR}/../inputs/${day}.txt")
   add_test(NAME ${day} COMMAND ${day} --exit)
 endforeach()
