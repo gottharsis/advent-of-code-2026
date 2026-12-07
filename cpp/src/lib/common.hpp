@@ -1,5 +1,8 @@
 #pragma once
+#include <algorithm>
+#include <concepts>
 #include <cstdint>
+#include <functional>
 using i64 = std::int64_t;
 
 // Source - https://stackoverflow.com/a/65675200
@@ -27,10 +30,19 @@ constexpr std::string_view trim_end(std::string_view sv) noexcept {
     return sv.substr(0, last + 1);
 }
 
-constexpr auto trim_lines(std::string_view sv) {
-    return trim(sv) | std::views::split('\n')
-           | std::views::transform([](auto line) { return std::string_view{line}; })
+template <typename SplitPat>
+constexpr auto sv_split(std::string_view sv, SplitPat&& pat) {
+    return sv | std::views::split(std::forward<SplitPat>(pat))
+           | std::views::transform([](auto s) { return std::string_view(s); });
+}
+
+template <typename F, typename SplitPat>
+    requires std::invocable<F, std::string_view>
+constexpr auto sv_split_map(std::string_view sv, SplitPat&& pat, F&& transform_func) {
+    return sv_split(sv, pat) | std::views::transform(std::forward<F>(transform_func))
            | std::ranges::to<std::vector>();
 }
+
+constexpr auto trim_lines(std::string_view sv) { return sv_split_map(sv, '\n', std::identity{}); }
 
 }  // namespace aoc

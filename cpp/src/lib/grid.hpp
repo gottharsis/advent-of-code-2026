@@ -89,9 +89,7 @@ class Grid {
     }
 
     constexpr static Grid parse_multiline_string(std::string_view sv) {
-        auto lines = trim(sv) | std::ranges::views::split('\n')
-                     | std::views::transform([](auto&& r) { return std::string_view(r); })
-                     | std::ranges::to<std::vector<std::string_view>>();
+        auto lines = aoc::trim_lines(sv);
         const auto width = lines[0].length();
         const auto height = lines.size();
         std::vector<char> cells = lines | std::views::join | std::ranges::to<std::vector<char>>();

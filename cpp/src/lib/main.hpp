@@ -61,7 +61,7 @@ int run(int argc, char** argv, const char* path, P1 part1, P2 part2) {
     return 0;
 }
 
-constexpr int to_int(std::string_view sv) {
+constexpr int parse_int(std::string_view sv) {
     int value{};
     const auto* end = sv.data() + sv.size();
 

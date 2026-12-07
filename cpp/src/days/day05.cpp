@@ -4,6 +4,7 @@
 #include <ranges>
 #include <vector>
 
+#include "lib/common.hpp"
 #include "lib/main.hpp"
 
 constexpr i64 octal(i64 n) {
@@ -32,27 +33,24 @@ constexpr auto parse_button(std::string_view text) -> ButtonFn {
         return [lhs, rhs](auto n) {
             auto s = std::to_string(n);
             boost::replace_all(s, lhs, rhs);
-            return aoc::to_int(s);
+            return aoc::parse_int(s);
         };
     }
 
     if (text.starts_with('*')) {
-        const int f = aoc::to_int(text.substr(1));
+        const int f = aoc::parse_int(text.substr(1));
         return [f](auto n) { return n * f; };
     }
     if (text.starts_with('/')) {
-        const int f = aoc::to_int(text.substr(1));
+        const int f = aoc::parse_int(text.substr(1));
         return [f](auto n) { return n / f; };
     }
-    int d = aoc::to_int(text);
+    int d = aoc::parse_int(text);
     return [d](auto n) { return 10 * n + d; };
 }
 
 auto get_buttons_from_input(std::string_view input) {
-    return std::views::split(input, ' ')
-           | std::views::transform([](auto s) { return std::string_view(s); })
-           | std::views::transform([](std::string_view s) { return s.substr(1, s.size() - 2); })
-           | std::views::transform(parse_button) | std::ranges::to<std::vector<ButtonFn>>();
+    return aoc::sv_split_map(input, ' ', parse_button);
 }
 
 int part1(std::string_view input) {
