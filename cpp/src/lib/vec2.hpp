@@ -3,6 +3,7 @@
 #include <array>
 #include <concepts>
 #include <format>
+#include <functional>
 #include <ostream>
 #include <type_traits>
 #include <utility>
@@ -44,6 +45,54 @@ struct Vec2 {
         return Vec2<R>{
             static_cast<R>(lhs.first) + static_cast<R>(rhs.first),
             static_cast<R>(lhs.second) + static_cast<R>(rhs.second)
+        };
+    }
+
+    // Scalar mult / division
+
+    // 1. Compound assignment: vec *= scalar (mutates in place, keeps type T)
+    template <Numeric U>
+    constexpr Vec2& operator*=(const U& scalar) noexcept {
+        first = static_cast<T>(first * scalar);
+        second = static_cast<T>(second * scalar);
+        return *this;
+    }
+
+    // 2. Binary multiplication: vec * scalar (promotes to common_type_t<T, U>)
+    template <Numeric U>
+    friend constexpr auto operator*(const Vec2<T>& lhs, const U& rhs) noexcept {
+        using R = std::common_type_t<T, U>;
+        return Vec2<R>{
+            static_cast<R>(lhs.first) * static_cast<R>(rhs),
+            static_cast<R>(lhs.second) * static_cast<R>(rhs)
+        };
+    }
+
+    // 3. Commutative multiplication: scalar * vec (promotes to common_type_t<U, T>)
+    template <Numeric U>
+    friend constexpr auto operator*(const U& lhs, const Vec2<T>& rhs) noexcept {
+        using R = std::common_type_t<U, T>;
+        return Vec2<R>{
+            static_cast<R>(lhs) * static_cast<R>(rhs.first),
+            static_cast<R>(lhs) * static_cast<R>(rhs.second)
+        };
+    }
+
+    // 1. Compound assignment: vec /= scalar (mutates in place, keeps type T)
+    template <Numeric U>
+    constexpr Vec2& operator/=(const U& scalar) noexcept {
+        first = static_cast<T>(first / scalar);
+        second = static_cast<T>(second / scalar);
+        return *this;
+    }
+
+    // 2. Binary division: vec / scalar (promotes to common_type_t<T, U>)
+    template <Numeric U>
+    friend constexpr auto operator/(const Vec2<T>& lhs, const U& rhs) noexcept {
+        using R = std::common_type_t<T, U>;
+        return Vec2<R>{
+            static_cast<R>(lhs.first) / static_cast<R>(rhs),
+            static_cast<R>(lhs.second) / static_cast<R>(rhs)
         };
     }
 

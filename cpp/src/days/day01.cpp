@@ -21,7 +21,7 @@ i64 part1(std::string_view input) {
 i64 part2(std::string_view input) {
     auto counts = aoc::trim(input) | std::views::split('\n')
                   | std::views::transform([](auto&& r) -> i64 {
-                        return aoc::parse_int(std::string_view(r)).value();
+                        return aoc::parse_int(std::string_view(r));
                     })
                   | aoc::to_counter;
 
